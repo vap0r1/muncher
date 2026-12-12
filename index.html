@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+    <meta name="theme-color" content="#192244"/>
+    <meta name="description" content="Hop across number tiles with Pip in a pixel-art math arcade. Master 60 levels, race the clock, or practice your favorite skills."/>
+    <title>Munch Quest • Math Arcade</title>
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"></div>
+    <div id="app">
+      <header>
+        <h1 id="logo" aria-label="Munch Quest"></h1>
+        <nav aria-label="Game tools">
+          <button class="square frame" data-action="sound" title="Mute sound"></button>
+          <button class="square frame" data-action="help" title="How to play" aria-label="How to play" data-icon="help"></button>
+          <button class="square frame" data-action="settings" title="Settings" aria-label="Settings" data-icon="gear"></button>
+        </nav>
+      </header>
+      <section id="home" aria-label="Choose a mode"></section>
+      <main hidden>
+        <div class="game">
+          <section class="frame board" aria-labelledby="goal">
+            <div class="mission">
+              <span data-icon="sparkle"></span><h2 id="goal"></h2><span data-icon="sparkle"></span>
+            </div>
+            <div id="tiles" role="group" aria-label="Number tiles"></div>
+          </section>
+          <aside aria-label="Game status">
+            <button data-action="modes" class="frame gold mode" title="Change game mode">
+              <span data-icon="pad"></span><span id="mode"></span><span data-icon="down"></span>
+            </button>
+            <div class="frame stats">
+              <button class="stat" data-action="levels" id="level" title="Choose level">
+                <span class="caption" id="level-label">Level</span><span class="stat-value"></span>
+              </button>
+              <div class="stat" id="score"><span class="caption">Score</span>
+                <span class="stat-value"><span data-icon="star"></span><span id="points"></span></span>
+              </div>
+              <div class="stat" id="lives"><span class="caption" id="life-label">Lives</span>
+                <span class="stat-value"></span>
+              </div>
+              <div class="stat" id="progress">
+                <div><span class="caption">Munched</span><span id="count"></span></div>
+                <div class="track"><div id="fill"></div></div>
+              </div>
+            </div>
+            <button class="frame pause" data-action="pause"><span data-icon="pause"></span>Pause</button>
+          </aside>
+        </div>
+        <footer class="frame">
+          <span><span class="keys"><kbd data-icon="left"></kbd><kbd data-icon="up"></kbd><kbd data-icon="downArrow"></kbd><kbd data-icon="right"></kbd></span> Move</span>
+          <span><kbd>Space</kbd> Munch</span>
+          <span><span data-icon="mouse"></span> Click a tile to munch</span>
+          <button data-action="hint"><span data-icon="bulb"></span> Hint</button>
+        </footer>
+      </main>
+      <div id="live" aria-live="polite" class="sr-only"></div>
+    </div>
+    <dialog aria-labelledby="dialog-title" class="frame"></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
